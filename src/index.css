@@ -53,22 +53,6 @@ a:hover {
 }
 
 /* Anand Ranganathan signature styles */
-.site-header {
-  background-color: #ffffff;
-  border-bottom: 1px solid #eeeeee;
-}
-
-.site-title {
-  font-size: 26px;
-  font-weight: 700;
-  color: #333333;
-  letter-spacing: -0.5px;
-}
-
-.site-title:hover {
-  color: #F15A23;
-}
-
 .date_of_post {
   background-color: #F15A23;
   color: #ffffff;
@@ -173,10 +157,6 @@ a:hover {
 .btn-accent:hover {
   background-color: #FF5D2A !important;
   color: #ffffff !important;
-}
-
-.admin-input {
-  @apply w-full px-3 py-2 border border-gray-300 rounded text-sm focus:border-[#F15A23] focus:outline-none;
 }
 
 /* Navigation Menu */

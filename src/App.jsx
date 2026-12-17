@@ -4,13 +4,10 @@ import Loading from "./Components/Loading";
 import HomePage from "./Pages/HomePage";
 
 const AboutPage = lazy(() => import("./Pages/AboutPage"));
-const ProjectPage = lazy(() => import("./Components/ProjectPage"));
 const Projects = lazy(() => import("./Components/Projects"));
 const ExperiencePage = lazy(() => import("./Pages/ExperiencePage"));
 const BookshelfPage = lazy(() => import("./Pages/BookshelfPage"));
 const ContactPage = lazy(() => import("./Pages/ContactPage"));
-const BlogPage = lazy(() => import("./Pages/BlogPage"));
-const BlogDetailsPage = lazy(() => import("./Pages/BlogDetailsPage"));
 const NotFoundPage = lazy(() => import("./Pages/NotFoundPage"));
 
 const withSuspense = (element) => <Suspense fallback={<Loading />}>{element}</Suspense>;
@@ -53,10 +50,6 @@ const router = createBrowserRouter([
         element: withSuspense(<Projects />)
       },
       {
-        path: "/projects/:category",
-        element: withSuspense(<ProjectPage />)
-      },
-      {
         path: "/experience",
         element: withSuspense(<ExperiencePage />)
       },
@@ -67,14 +60,6 @@ const router = createBrowserRouter([
       {
         path: "/contact",
         element: withSuspense(<ContactPage />)
-      },
-      {
-        path: "/blog",
-        element: withSuspense(<BlogPage />)
-      },
-      {
-        path: "/blog/:slug",
-        element: withSuspense(<BlogDetailsPage />)
       },
       {
         path: '*',

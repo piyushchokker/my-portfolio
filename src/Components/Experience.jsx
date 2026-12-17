@@ -1,11 +1,10 @@
 import { useRef, useEffect } from 'react';
-import useExperiencesStore from '../store/zustand/useExperiencesStore';
+import { experiences } from '../data/portfolio.json';
 
-const pathHeight = 600 + (useExperiencesStore.getState().experiences.length - 1) * 320;
+const pathHeight = 600 + (experiences.length - 1) * 320;
 
 const Experience = () => {
   const pathRef = useRef(null);
-  const experiences = useExperiencesStore((state) => state.experiences);
 
   // Animate SVG path drawing on scroll
   useEffect(() => {

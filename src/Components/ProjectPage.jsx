@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { FaGithub, FaExternalLinkAlt, FaArrowLeft } from "react-icons/fa";
 import RouteShell from "./RouteShell";
-import useAllProjectsStore from "../store/zustand/useAllProjectsStore";
+import { allProjects } from "../data/portfolio.json";
 
 const labels = {
   web: "Web Applications",
@@ -101,7 +101,6 @@ function ProjectCard({ project, index }) {
 function ProjectPage() {
   const { category } = useParams();
   const navigate = useNavigate();
-  const allProjects = useAllProjectsStore((state) => state.allProjects);
   const projects = allProjects[category] || [];
 
   return (

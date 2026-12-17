@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUpRight, Briefcase, MapPin } from "lucide-react";
-import useExperiencesStore from "../../store/zustand/useExperiencesStore";
+import { experiences } from "../../data/portfolio.json";
 import FozoShowcaseModal from "./FozoShowcaseModal";
 
 function CursorLogo({ logo, x, y }) {
@@ -33,7 +33,6 @@ function CursorLogo({ logo, x, y }) {
 }
 
 function ExperienceSection() {
-  const experiences = useExperiencesStore((state) => state.experiences);
   const sectionRef = useRef(null);
   const [isHovering, setIsHovering] = useState(false);
   const [activeShowcase, setActiveShowcase] = useState(null);

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Header from "../Components/Header";
 import Footer from "../Components/Footer";
 import { FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
-import { FiMail, FiMapPin, FiPhone, FiSend, FiCheckCircle, FiCalendar } from "react-icons/fi";
+import { FiSend, FiCheckCircle } from "react-icons/fi";
 import CalFloatingButton from "../Components/CalFloatingButton";
 
 export default function ContactPage() {

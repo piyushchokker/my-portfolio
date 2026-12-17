@@ -11,7 +11,6 @@ const BookshelfPage = lazy(() => import("./Pages/BookshelfPage"));
 const ContactPage = lazy(() => import("./Pages/ContactPage"));
 const BlogPage = lazy(() => import("./Pages/BlogPage"));
 const BlogDetailsPage = lazy(() => import("./Pages/BlogDetailsPage"));
-const AdminPage = lazy(() => import("./Pages/AdminPage"));
 const NotFoundPage = lazy(() => import("./Pages/NotFoundPage"));
 
 const withSuspense = (element) => <Suspense fallback={<Loading />}>{element}</Suspense>;
@@ -28,7 +27,7 @@ function RouteLayout() {
       try {
         const modals = document.querySelectorAll("cal-modal-box");
         modals.forEach((m) => m.remove());
-      } catch (e) {
+      } catch {
         // ignore
       }
     }
@@ -68,14 +67,6 @@ const router = createBrowserRouter([
       {
         path: "/contact",
         element: withSuspense(<ContactPage />)
-      },
-      {
-        path: "/admin",
-        element: withSuspense(<AdminPage />)
-      },
-      {
-        path: "/login",
-        element: withSuspense(<AdminPage />)
       },
       {
         path: "/blog",

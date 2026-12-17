@@ -1,6 +1,5 @@
-import { useEffect } from "react";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-import useMajorProjectsStore from "../store/zustand/useMajorProjectsStore";
+import { majorProjects as projects } from "../data/portfolio.json";
 
 function MajorProjectCard({ project, index }) {
   return (
@@ -91,13 +90,6 @@ function MajorProjectCard({ project, index }) {
 }
 
 function MajorProjects() {
-  const projects = useMajorProjectsStore((state) => state.majorProjects);
-  const loadMajorProjects = useMajorProjectsStore((state) => state.loadMajorProjects);
-
-  useEffect(() => {
-    loadMajorProjects().catch(() => {});
-  }, [loadMajorProjects]);
-
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
       {projects.map((project, index) => (

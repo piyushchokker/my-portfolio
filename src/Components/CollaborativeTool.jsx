@@ -1,9 +1,7 @@
 import { motion } from "framer-motion";
-import useCollaborativeToolsStore from "../store/zustand/useCollaborativeToolsStore";
+import { collaborativeTools as collaborativeToolsData } from "../data/portfolio.json";
 
 function CollaborativeTool() {
-  const collaborativeToolsData = useCollaborativeToolsStore((state) => state.collaborativeTools);
-
   return (
     <section className="border-b border-white/10 bg-[#0b0c10] px-4 py-20 sm:px-6">
       <div className="mx-auto max-w-6xl">

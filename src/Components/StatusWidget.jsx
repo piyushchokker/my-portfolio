@@ -1,11 +1,9 @@
 import { Link } from "react-router-dom";
-import { useContentStore } from "../store/zustand/useContentStore";
-import { FaBookOpen, FaLaptopCode, FaLock, FaPlus, FaTrash } from "react-icons/fa";
+import { status, dailyUpdates } from "../data/portfolio.json";
+import { FaBookOpen, FaLaptopCode } from "react-icons/fa";
 import { FiClock, FiActivity } from "react-icons/fi";
 
 export default function StatusWidget() {
-  const { status, dailyUpdates, isAuthenticated, deleteDailyUpdate } = useContentStore();
-
   return (
     <aside className="w-full lg:w-[380px] xl:w-[430px] 2xl:w-[460px] shrink-0 space-y-7 lg:sticky lg:top-24">
       {/* 1. Building & Researching Widget */}
@@ -85,7 +83,7 @@ export default function StatusWidget() {
               By {status.readingAuthor}
             </p>
             <p className="text-xs sm:text-[13px] text-[#4a4a4a] leading-relaxed italic bg-gray-50 p-3 rounded-lg border border-gray-100">
-              "{status.readingNote}"
+              &ldquo;{status.readingNote}&rdquo;
             </p>
           </div>
         </div>
@@ -98,45 +96,25 @@ export default function StatusWidget() {
             <FiActivity className="text-[#F15A23] text-base" />
             <span>Daily Dispatch</span>
           </div>
-          {isAuthenticated ? (
-            <Link
-              to="/admin"
-              className="text-xs font-bold text-[#F15A23] hover:underline flex items-center gap-1.5"
-            >
-              <FaPlus size={10} /> Post Update
-            </Link>
-          ) : (
-            <span className="text-xs font-mono text-gray-400">Live Logs</span>
-          )}
+          <span className="text-xs font-mono text-gray-400">Live Logs</span>
         </div>
 
         <div className="space-y-4">
           {dailyUpdates.slice(0, 4).map((item) => (
             <div
               key={item.id}
-              className="group border-b border-gray-200/70 last:border-b-0 pb-4 last:pb-0"
+              className="border-b border-gray-200/70 last:border-b-0 pb-4 last:pb-0"
             >
               <div className="flex items-center justify-between text-xs text-[#777777] mb-1.5">
                 <span className="flex items-center gap-1.5 font-medium">
                   <FiClock size={11} className="text-[#F15A23]" />
                   {item.date}
                 </span>
-                <div className="flex items-center gap-2">
-                  {item.tag && (
-                    <span className="bg-white border border-gray-200 text-[#555555] px-2 py-0.5 rounded text-[10.5px] font-mono">
-                      {item.tag}
-                    </span>
-                  )}
-                  {isAuthenticated && (
-                    <button
-                      onClick={() => deleteDailyUpdate(item.id)}
-                      className="text-red-400 hover:text-red-600 opacity-0 group-hover:opacity-100 transition-opacity ml-1"
-                      title="Delete log"
-                    >
-                      <FaTrash size={11} />
-                    </button>
-                  )}
-                </div>
+                {item.tag && (
+                  <span className="bg-white border border-gray-200 text-[#555555] px-2 py-0.5 rounded text-[10.5px] font-mono">
+                    {item.tag}
+                  </span>
+                )}
               </div>
               <p className="text-[13.5px] text-[#3e3e3e] leading-relaxed">
                 {item.text}
@@ -144,18 +122,6 @@ export default function StatusWidget() {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Discreet Admin Portal Link */}
-      <div className="pt-1 text-right">
-        <Link
-          to="/admin"
-          className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-[#F15A23] transition-colors"
-          title="Admin Publishing Portal"
-        >
-          <FaLock size={11} />
-          <span>{isAuthenticated ? "Admin Dashboard (Logged In)" : "Admin Portal"}</span>
-        </Link>
       </div>
     </aside>
   );

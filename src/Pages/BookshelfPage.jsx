@@ -1,17 +1,9 @@
-import { useEffect } from "react";
 import Header from "../Components/Header";
 import Footer from "../Components/Footer";
-import useBooksStore from "../store/zustand/useBooksStore";
-import { FaAmazon, FaCheck, FaBook } from "react-icons/fa";
+import { books } from "../data/portfolio.json";
+import { FaAmazon } from "react-icons/fa";
 
 export default function BookshelfPage() {
-  const books = useBooksStore((state) => state.books);
-  const loadBooks = useBooksStore((state) => state.loadBooks);
-
-  useEffect(() => {
-    loadBooks().catch(() => {});
-  }, [loadBooks]);
-
   return (
     <div className="min-h-screen bg-white text-[#333333] flex flex-col justify-between">
       <div>

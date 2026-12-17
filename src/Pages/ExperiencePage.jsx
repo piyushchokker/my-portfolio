@@ -1,17 +1,9 @@
 import Header from "../Components/Header";
 import Footer from "../Components/Footer";
-import { useEffect } from "react";
-import useExperiencesStore from "../store/zustand/useExperiencesStore";
-import { FaBriefcase, FaExternalLinkAlt } from "react-icons/fa";
+import { experiences } from "../data/portfolio.json";
+import { FaExternalLinkAlt } from "react-icons/fa";
 
 export default function ExperiencePage() {
-  const experiences = useExperiencesStore((state) => state.experiences);
-  const loadExperiences = useExperiencesStore((state) => state.loadExperiences);
-
-  useEffect(() => {
-    loadExperiences().catch(() => {});
-  }, [loadExperiences]);
-
   return (
     <div className="min-h-screen bg-white text-[#333333] flex flex-col justify-between">
       <div>
@@ -31,7 +23,7 @@ export default function ExperiencePage() {
           </div>
 
           <div className="space-y-12">
-            {experiences.map((exp, index) => (
+            {experiences.map((exp) => (
               <article
                 key={exp.company}
                 className="border border-gray-200 rounded p-6 sm:p-8 bg-[#fcfcfc] shadow-sm hover:shadow-md transition-shadow"

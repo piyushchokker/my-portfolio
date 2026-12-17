@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Loading from "../Components/Loading";
 import RouteShell from "../Components/RouteShell";
-import { FaBookOpen, FaCalendarAlt } from "react-icons/fa";
+import { FaCalendarAlt } from "react-icons/fa";
 
 function BlogPage() {
   const [blogs, setBlogs] = useState({});

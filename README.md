@@ -58,6 +58,27 @@ npm run build    # production build → dist/
 npm run lint     # eslint
 ```
 
+## Publishing backend
+
+The admin dashboard uses a dedicated Express API backed by Supabase Auth and PostgreSQL.
+
+1. Create a Supabase project and run `backend/supabase/001_initial_schema.sql` in the SQL editor.
+2. Create your admin user in Supabase Authentication, then grant it the database admin role by running this in the SQL editor:
+
+```sql
+update auth.users
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+where email = 'your-email@example.com';
+```
+
+3. Copy `backend/.env.example` to `backend/.env` and fill in the Supabase URL, publishable key, and admin email.
+4. Copy `.env.example` to `.env` if the API is not running at `http://localhost:4000/api`.
+5. Start the API with `npm run dev:backend`, then start the frontend with `npm run dev`.
+
+Open `/admin` to log in. The frontend stores only the access token; database authorization is enforced by Supabase and the API.
+
+After the admin user is created and its `app_metadata.role` is set to `admin`, add `SEED_ADMIN_PASSWORD` to `backend/.env` and run `npm run seed` from the `backend` directory. This uploads the existing home-page images to Supabase Storage and seeds the current posts, daily updates, and status widget.
+
 If you want to deploy your own version, `terraform/` has everything — bring your own AWS account, domain, and a healthy disregard for doing things the simple way.
 
 ## Say hi

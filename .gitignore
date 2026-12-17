@@ -32,3 +32,4 @@ dist-ssr
 *.tfstate
 *.tfstate.*
 *.tfstate.lock.info
+.vercel

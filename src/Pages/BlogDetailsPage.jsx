@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, CalendarDays } from "lucide-react";
 import Loading from "../Components/Loading";
 import RouteShell from "../Components/RouteShell";
+import { FaCalendarAlt, FaArrowLeft } from "react-icons/fa";
 
 function extractFrontmatter(markdown) {
   if (markdown.startsWith("---")) {
@@ -57,30 +57,30 @@ function BlogDetailsPage() {
 
   return (
     <RouteShell
-      eyebrow="article"
-      title={error ? "Blog not found" : title}
-      description={frontmatter.date ? `Published ${frontmatter.date}` : "Developer notes and implementation details."}
+      eyebrow="Article & Technical Notes"
+      title={error ? "Article Not Found" : title}
+      description={frontmatter.date ? `Published on ${frontmatter.date}` : "Developer notes and architecture walkthrough."}
     >
       <button
         type="button"
         onClick={() => navigate(-1)}
-        className="mb-4 inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.035] px-3 py-2 text-sm font-semibold text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
+        className="mb-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F15A23] hover:text-[#FF5D2A]"
       >
-        <ArrowLeft size={15} />
-        Back
+        <FaArrowLeft size={11} />
+        Back to Articles
       </button>
 
       {error ? (
-        <div className="border border-red-400/20 bg-red-950/20 p-5 text-red-200">{error}</div>
+        <div className="border border-red-200 bg-red-50 p-5 text-red-700 rounded">{error}</div>
       ) : (
-        <article className="border border-white/10 bg-[#08090b]/95 p-5 sm:p-8">
+        <article className="border border-gray-200 rounded p-6 sm:p-10 bg-white shadow-sm">
           {frontmatter.date && (
-            <div className="mb-6 flex items-center gap-2 font-mono text-xs text-zinc-600">
-              <CalendarDays size={14} />
-              {frontmatter.date}
+            <div className="mb-6 flex items-center gap-2 text-xs font-semibold text-[#888888] pb-3 border-b border-gray-100">
+              <FaCalendarAlt size={12} className="text-[#F15A23]" />
+              Published: {frontmatter.date} · Author: Piyush Chokker
             </div>
           )}
-          <div className="prose prose-invert prose-zinc max-w-none prose-headings:tracking-[-0.03em] prose-a:text-white prose-a:underline prose-code:text-zinc-200 prose-pre:border prose-pre:border-white/10 prose-pre:bg-black/40">
+          <div className="prose prose-zinc max-w-none text-[#333333] leading-relaxed">
             <Markdown remarkPlugins={[remarkGfm]}>{content}</Markdown>
           </div>
         </article>

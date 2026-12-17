@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, CalendarDays, Newspaper } from "lucide-react";
+import { Link } from "react-router-dom";
 import Loading from "../Components/Loading";
 import RouteShell from "../Components/RouteShell";
+import { FaBookOpen, FaCalendarAlt } from "react-icons/fa";
 
 function BlogPage() {
   const [blogs, setBlogs] = useState({});
@@ -29,50 +30,46 @@ function BlogPage() {
 
   return (
     <RouteShell
-      eyebrow="writing"
-      title="Blog"
-      description="Notes from building, deploying, and learning software."
+      eyebrow="Technical Writing & Articles"
+      title="Articles & Notes"
+      description="Reflections on building, deploying, and learning AI and full-stack software systems."
     >
       {error ? (
-        <div className="border border-red-400/20 bg-red-950/20 p-5 text-red-200">{error}</div>
+        <div className="border border-red-200 bg-red-50 p-5 text-red-700 rounded">{error}</div>
       ) : Object.keys(blogs).length === 0 ? (
-        <div className="border border-white/10 bg-[#08090b]/95 p-5 text-zinc-400">No blogs found.</div>
+        <div className="border border-gray-200 bg-gray-50 p-8 text-center text-gray-500 rounded">No articles published yet.</div>
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-8">
           {Object.entries(blogs).map(([category, blogArr]) => (
-            <section key={category} className="overflow-hidden border border-white/10 bg-white/10">
-              <div className="flex items-center justify-between gap-4 bg-[#08090b]/95 px-4 py-3">
-                <h2 className="font-mono text-xs uppercase tracking-[0.22em] text-zinc-500">{category}</h2>
-                <span className="rounded border border-white/10 px-2 py-1 font-mono text-[11px] text-zinc-600">
-                  {blogArr.length} posts
+            <section key={category} className="border border-gray-200 rounded overflow-hidden bg-white shadow-sm">
+              <div className="flex items-center justify-between border-b border-gray-200 bg-[#f8f9fa] px-5 py-3">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[#F15A23]">{category}</h2>
+                <span className="text-xs text-[#777777]">
+                  {blogArr.length} article{blogArr.length > 1 ? "s" : ""}
                 </span>
               </div>
-              <div className="grid gap-px bg-white/10">
+              <div className="divide-y divide-gray-100">
                 {blogArr.map((blog) => (
-                  <a
+                  <Link
                     key={blog.link}
-                    href={blog.link}
-                    className="group flex flex-col gap-3 bg-[#08090b]/95 px-4 py-4 transition-colors hover:bg-[#101010] sm:flex-row sm:items-center sm:justify-between"
+                    to={blog.link}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between p-5 hover:bg-gray-50 transition-colors gap-3 group"
                   >
-                    <span className="flex min-w-0 items-start gap-3">
-                      <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-md border border-white/10 bg-white/[0.035] text-zinc-500">
-                        <Newspaper size={16} />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-lg font-bold text-white">{blog.title}</span>
-                        {blog.date && (
-                          <span className="mt-1 flex items-center gap-2 font-mono text-xs text-zinc-600">
-                            <CalendarDays size={13} />
-                            {blog.date}
-                          </span>
-                        )}
-                      </span>
+                    <div>
+                      <h3 className="text-lg font-bold text-[#333333] group-hover:text-[#F15A23] transition-colors">
+                        {blog.title}
+                      </h3>
+                      {blog.date && (
+                        <span className="flex items-center gap-1.5 text-xs text-[#888888] mt-1">
+                          <FaCalendarAlt size={11} className="text-[#F15A23]" />
+                          {blog.date}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#F15A23] group-hover:text-[#FF5D2A] self-start sm:self-center">
+                      Read Article →
                     </span>
-                    <span className="inline-flex items-center gap-2 self-center justify-self-start text-sm font-semibold text-zinc-500 transition-colors group-hover:text-white sm:justify-self-end">
-                      Read
-                      <ArrowUpRight size={15} />
-                    </span>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </section>

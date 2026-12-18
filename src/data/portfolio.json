@@ -1,251 +1,105 @@
 {
-  "status": {
-    "activeStatus": "Building & Researching",
-    "buildingTitle": "Agentic Voice Orchestrator",
-    "buildingDesc": "Stateful outbound calling platform with FastAPI, LangGraph, Twilio & Vapi AI.",
-    "researchTopic": "Speculative decoding & KV Cache memory optimization on GPU hardware.",
-    "readingTitle": "White Nights",
-    "readingAuthor": "Fyodor Dostoevsky",
-    "readingNote": "A solitary dreamer wandering St. Petersburg — exploring human longing and fleeting connections.",
-    "readingCover": "https://static.wixstatic.com/media/2d8b50_c3a6720ca5a144cd93404eb3f695b7bc~mv2.webp/v1/fill/w_568,h_852,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/2d8b50_c3a6720ca5a144cd93404eb3f695b7bc~mv2.webp",
-    "metricBadge": "~8,000 monthly users on AskOllie"
+  "profile": {
+    "name": "Piyush Chokker",
+    "title": "AI Engineer",
+    "location": "Gurugram, Haryana, India",
+    "email": "piyushchokker@gmail.com",
+    "phone": "+91 8826430310",
+    "phoneHref": "tel:+918826430310",
+    "resume": "/piyushchokker.pdf",
+    "calLink": "piyushchokker/interview",
+    "education": "MCA in AI & Machine Learning",
+    "availability": "Open to full-time AI Engineer & Full Stack roles",
+    "socials": {
+      "github": "https://github.com/piyushchokker",
+      "linkedin": "https://www.linkedin.com/in/piyushchokker/",
+      "x": "https://x.com/piyushchokker"
+    },
+    "currentlyBuilding": {
+      "title": "Agentic Voice Orchestrator",
+      "description": "Stateful outbound calling platform with FastAPI, LangGraph, Twilio & Vapi AI."
+    },
+    "researchFocus": "Speculative decoding & KV Cache memory optimization on GPU hardware.",
+    "headline": "AI Engineer building agentic systems, production RAG and efficient LLM infrastructure."
   },
-  "dailyUpdates": [
+  "experiences": [
     {
-      "id": "daily-1",
-      "date": "Oct 25, 2024",
-      "text": "Benchmarked 4-bit AWQ quantized models on vLLM. Seeing 35% lower TTFT (Time to First Token) on consumer GPUs with almost zero perplexity loss.",
-      "tag": "AI Systems"
-    },
-    {
-      "id": "daily-2",
-      "date": "Oct 22, 2024",
-      "text": "Refactored LangGraph agent state machine for multi-tenant voice routing. Deterministic state validation avoids infinite loops during live telephony fallback.",
-      "tag": "Agentic AI"
-    },
-    {
-      "id": "daily-3",
-      "date": "Oct 19, 2024",
-      "text": "AskOllie crossed 8,500 monthly queries across campus. Evaluating edge query caching layers to keep p95 latency under 800ms.",
-      "tag": "Production RAG"
-    },
-    {
-      "id": "daily-4",
-      "date": "Oct 16, 2024",
-      "text": "Reading Krishnamurti again: 'The ability to observe without evaluating is the highest form of intelligence.' Good reminder when debugging complex systems.",
-      "tag": "Philosophy"
-    }
-  ],
-  "posts": [
-    {
-      "id": "askollie",
-      "day": "15",
-      "month": "OCT 24",
-      "title": "askoliie: Engineering a Production RAG Chatbot for 8,000+ Users",
-      "category": "Projects",
-      "categoryDisplay": "Major Projects · RAG",
-      "image": "/Image/kchat_chat.png",
-      "snapshot": [
-        "Built a production-ready AI-powered university assistant serving ~8,000 monthly users.",
-        "Engineered custom RAG orchestration replacing LangChain/LlamaIndex with metadata-filtered Qdrant vector retrieval.",
-        "Implemented a 3-layer caching architecture (session, semantic, runtime) achieving 700–1000ms total API response time.",
-        "Evaluated generation faithfulness and answer relevancy using RAGAS frameworks."
+      "company": "Krid.ai",
+      "url": "https://krid.ai/",
+      "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRL0sDKABl_IXbZgs8SeS3OZyycTTtrOdyG21aPSDdlA&s=10",
+      "role": "Full Stack AI Developer Intern",
+      "period": "2024 – Present",
+      "type": "Internship",
+      "location": "India",
+      "current": true,
+      "summary": "Building agentic AI solutions and Retrieval-Augmented Generation (RAG) systems for enterprise workflows.",
+      "highlights": [
+        "Developing production-ready full-stack AI applications using modern web technologies and large language models (LLMs).",
+        "Building scalable backend APIs, responsive frontend interfaces, and AI-powered features for enterprise applications.",
+        "Designing and integrating agentic AI workflows, external APIs, databases, and cloud infrastructure to automate complex business processes."
       ],
-      "excerpt": "Developing askoliie taught me the realities of production AI engineering: handling high concurrency, document ingestion pipelines, vector database partitioning, and building deterministic guardrails around probabilistic LLM responses.",
-      "tags": [
+      "stack": [
+        "Agentic AI",
+        "LLMs",
+        "FastAPI",
+        "React",
+        "Vector DBs",
+        "Cloud Infrastructure"
+      ]
+    },
+    {
+      "company": "K.R. Mangalam University (AskOllie)",
+      "url": "https://www.krmangalam.edu.in/",
+      "logo": "",
+      "role": "AI & Software Development Intern",
+      "period": "2024",
+      "type": "Paid Internship",
+      "location": "Gurugram, India",
+      "summary": "Owned AskOllie end to end — the university’s AI assistant serving ~8,000 monthly users — from system design and frontend to deployment, monitoring and RAG evaluation.",
+      "highlights": [
+        "Built a production RAG chatbot with Next.js 16, FastAPI, Supabase Auth, Redis, Qdrant and SSE streaming, supporting ~8,000 monthly users.",
+        "Designed a 3-layer cache (session, semantic, runtime) and cut total response time from ~5–10 s to 700–1000 ms, with 200–700 ms first-token latency.",
+        "Engineered a metadata-filtered Qdrant retrieval pipeline achieving sub-60 ms document chunk retrieval.",
+        "Evaluated quality with RAGAS: ~0.92 faithfulness, 0.89 answer relevancy, 0.86 context precision and 0.84 context recall.",
+        "Shipped v1 on LangChain, LangGraph and LlamaIndex, then replaced most framework components with custom retrieval orchestration for better performance and control.",
+        "Implemented JWT authentication, protected chat APIs, per-user session validation and access-controlled document retrieval."
+      ],
+      "stack": [
         "Next.js 16",
         "FastAPI",
         "Qdrant",
         "Redis",
+        "Supabase Auth",
         "Python",
-        "Supabase Auth"
-      ],
-      "author": "Piyush Chokker",
-      "github": "https://github.com/piyushchokker",
-      "live": "",
-      "slug": "/projects"
+        "RAGAS"
+      ]
     },
     {
-      "id": "agentic-voice",
-      "day": "08",
-      "month": "OCT 24",
-      "title": "Agentic Voice Orchestrator: Multi-Tenant Outbound AI Calling Platform",
-      "category": "Projects",
-      "categoryDisplay": "Major Projects · Agentic AI",
-      "image": "/Image/agenticVoice.png",
-      "snapshot": [
-        "Engineered a production-ready, multi-tenant AI voice orchestration platform for intelligent outbound campaigns.",
-        "Implemented FastAPI backend with LangGraph for multi-turn stateful conversational agent workflows.",
-        "Integrated Twilio and Vapi AI for high-fidelity, real-time voice streaming and telephony lifecycle events.",
-        "Containerized with Docker and deployed on Google Cloud Run with PostgreSQL (Supabase) data isolation."
+      "company": "Sundrop Brands",
+      "url": "https://www.sundropbrands.com/",
+      "logo": "/Image/SundropBrands.jpg",
+      "role": "MIS & Automation Engineer",
+      "period": "2023",
+      "type": "",
+      "location": "India",
+      "summary": "Automated MIS reporting and marketplace data pipelines to cut manual work and improve procurement decisions.",
+      "highlights": [
+        "Engineered MIS reporting automation using Python scripts and advanced Excel functions (VLOOKUP, Pivot Tables) for operational data, resulting in a 70%+ reduction in manual processing time.",
+        "Conducted data validation and analysis on operational datasets to identify supply and sale bottlenecks and improve data integrity for procurement-related decision-making.",
+        "Managed and integrated e-commerce sales/inventory data from major marketplace APIs (Amazon, Flipkart, etc.), creating centralized datasets critical for forecasting and raw material procurement planning."
       ],
-      "excerpt": "Modern outbound communications require more than scripted bots. The Agentic Voice Orchestrator allows enterprises to define stateful decision trees, trigger real-time tool calls during live calls, and store complete audit trails.",
-      "tags": [
+      "stack": [
         "Python",
         "FastAPI",
-        "LangGraph",
-        "Twilio",
-        "Vapi AI",
-        "Docker",
-        "GCP"
-      ],
-      "author": "Piyush Chokker",
-      "github": "https://github.com/piyushchokker",
-      "live": "",
-      "slug": "/projects"
-    },
-    {
-      "id": "krid-ai-experience",
-      "day": "01",
-      "month": "SEP 24",
-      "title": "Building Production AI Systems at Krid.ai",
-      "category": "Experience",
-      "categoryDisplay": "Work Experience",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRL0sDKABl_IXbZgs8SeS3OZyycTTtrOdyG21aPSDdlA&s=10",
-      "snapshot": [
-        "Developing production-ready full-stack AI applications with modern web frameworks and LLMs.",
-        "Building scalable backend APIs, responsive interfaces, and AI-powered enterprise workflow automation.",
-        "Designing agentic workflows and integrating external APIs, vector stores, and cloud infrastructure."
-      ],
-      "excerpt": "As a Full Stack AI Developer Intern at Krid.ai, I work on bridging cutting-edge LLM capabilities with hardened enterprise software architectures, taking autonomous agents from experimental scripts to resilient user-facing products.",
-      "tags": [
-        "Agentic AI",
-        "Full Stack",
-        "LLMs",
-        "FastAPI",
-        "React",
-        "Vector DBs"
-      ],
-      "author": "Piyush Chokker",
-      "linkText": "View Experience",
-      "slug": "/experience"
-    },
-    {
-      "id": "dgx-spark-deployment",
-      "day": "18",
-      "month": "AUG 24",
-      "title": "Model Deployment & Inference Optimization on NVIDIA DGX Spark",
-      "category": "Projects",
-      "categoryDisplay": "Major Projects · AI Systems",
-      "image": "/Image/dgx.jpeg",
-      "snapshot": [
-        "Configured NVIDIA DGX Spark infrastructure with Triton Inference Server.",
-        "Deployed quantized large language models using vLLM for optimized inference throughput.",
-        "Trained computer vision models on 13,000+ images for sports classification."
-      ],
-      "excerpt": "High-performance AI requires deep familiarity with hardware acceleration. Using NVIDIA DGX Spark and vLLM allowed us to benchmark latency, manage KV-cache memory limits, and squeeze maximum tokens per second out of server-grade GPUs.",
-      "tags": [
-        "NVIDIA DGX Spark",
-        "Triton Inference",
-        "vLLM",
-        "PyTorch",
-        "Quantization"
-      ],
-      "author": "Piyush Chokker",
-      "github": "https://github.com/piyushchokker",
-      "slug": "/projects"
-    },
-    {
-      "id": "sundrop-automation",
-      "day": "12",
-      "month": "JUL 24",
-      "title": "MIS Automation & Supply Forecasting at Sundrop Brands",
-      "category": "Experience",
-      "categoryDisplay": "Work Experience",
-      "image": "/Image/SundropBrands.jpg",
-      "snapshot": [
-        "Engineered reporting automation using Python scripts, cutting manual processing time by over 70%.",
-        "Integrated marketplace sales and inventory data from Amazon and Flipkart APIs for procurement planning.",
-        "Conducted operational data validation to identify supply chain bottlenecks and improve inventory turnover."
-      ],
-      "excerpt": "At Sundrop Brands, automation wasn't just about writing scripts — it was about translating messy commercial data across disparate marketplace channels into actionable intelligence for executive decision-makers.",
-      "tags": [
-        "Python",
-        "Automation",
-        "E-commerce APIs",
+        "Selenium",
         "PostgreSQL",
-        "Pandas"
-      ],
-      "author": "Piyush Chokker",
-      "linkText": "View Experience",
-      "slug": "/experience"
-    },
-    {
-      "id": "phantom-pointer",
-      "day": "04",
-      "month": "JUN 24",
-      "title": "PhantomPointer: Real-Time Hand Gesture Virtual Mouse via OpenCV",
-      "category": "Projects",
-      "categoryDisplay": "Major Projects · Computer Vision",
-      "image": "/Image/phantonpointer.jpeg",
-      "snapshot": [
-        "Developed an invisible mouse interface using computer vision to replace physical mice.",
-        "Engineered real-time hand landmark detection and motion tracking with sub-15ms latency.",
-        "Implemented robust gesture mapping for cursor navigation, left/right clicks, and scrolling."
-      ],
-      "excerpt": "PhantomPointer reimagines human-computer interaction by turning any flat desktop surface into a touchless trackpad using standard webcam feeds and real-time computer vision heuristics.",
-      "tags": [
-        "Python",
-        "OpenCV",
-        "Computer Vision",
-        "Human-Computer Interaction"
-      ],
-      "author": "Piyush Chokker",
-      "github": "https://github.com/piyushchokker",
-      "slug": "/projects"
-    },
-    {
-      "id": "mistral-sagemaker",
-      "day": "19",
-      "month": "MAY 24",
-      "title": "Fine-Tuning Mistral 7B on Amazon SageMaker with QLoRA",
-      "category": "Projects",
-      "categoryDisplay": "Major Projects · LLMs",
-      "image": "/Image/mistral.png",
-      "snapshot": [
-        "Fine-tuned Mistral 7B using parameter-efficient adapters (LoRA & QLoRA) on Amazon SageMaker.",
-        "Achieved 65% reduction in training VRAM overhead while preserving foundational reasoning.",
-        "Evaluated custom domain datasets using automated evaluation harnesses."
-      ],
-      "excerpt": "Parameter-efficient fine-tuning (PEFT) makes open-weight models viable for specialized production domains. This project explores the end-to-end setup on AWS SageMaker from dataset preprocessing to deployment.",
-      "tags": [
-        "Mistral 7B",
-        "LoRA / QLoRA",
-        "Amazon SageMaker",
-        "Hugging Face"
-      ],
-      "author": "Piyush Chokker",
-      "github": "https://github.com/piyushchokker",
-      "slug": "/projects"
-    },
-    {
-      "id": "freedom-from-known",
-      "day": "28",
-      "month": "APR 24",
-      "title": "Reflections on J. Krishnamurti's 'Freedom from the Known'",
-      "category": "Bookshelf",
-      "categoryDisplay": "Bookshelf & Philosophy",
-      "image": "https://m.media-amazon.com/images/I/71tAHjMNWUL._SL1169_.jpg",
-      "snapshot": [
-        "Understanding the mechanical nature of thought and psychological conditioning.",
-        "The illusion of separation between the observer and the observed.",
-        "Why real intelligence begins when knowledge recognizes its own boundaries."
-      ],
-      "excerpt": "Krishnamurti argues that psychological conditioning prevents us from seeing reality directly. In software engineering and AI, where we constantly build models of the world, recognizing the boundaries of thought is essential to creative insight.",
-      "tags": [
-        "Philosophy",
-        "J. Krishnamurti",
-        "Mind & Conditioning",
-        "Bookshelf"
-      ],
-      "author": "Piyush Chokker",
-      "linkText": "Read Bookshelf",
-      "slug": "/bookshelf"
+        "Automation"
+      ]
     }
   ],
   "majorProjects": [
     {
-      "title": "askoliie (RAG Chatbot)",
+      "title": "AskOllie (RAG Chatbot)",
       "description": "Built a production-ready AI-powered RAG chatbot using Next.js 16, FastAPI, Supabase Auth, Redis, Qdrant Vector DB, and SSE streaming, supporting ~8,000 monthly users. Developed custom orchestration for retrieval. Implemented secure JWT auth, metadata-filtered Qdrant pipeline, and a 3-layer caching architecture. Optimized response time to 700-1000ms. Evaluated quality using RAGAS.",
       "tech": [
         "Next.js 16",
@@ -258,7 +112,8 @@
       "image": "/Image/kchat_chat.png",
       "imageClassName": "!object-cover",
       "github": "https://github.com/piyushchokker",
-      "live": ""
+      "live": "",
+      "featured": true
     },
     {
       "title": "Model Deployment on NVIDIA DGX Spark",
@@ -273,7 +128,8 @@
       "image": "/Image/dgx.jpeg",
       "imageClassName": "scale-110",
       "github": "https://github.com/piyushchokker",
-      "live": ""
+      "live": "",
+      "featured": true
     },
     {
       "title": "PhantomPointer",
@@ -337,64 +193,8 @@
       "image": "/Image/agenticVoice.png",
       "imageClassName": "!object-cover object-top",
       "github": "https://github.com/piyushchokker",
-      "live": ""
-    }
-  ],
-  "experiences": [
-    {
-      "company": "Krid.ai",
-      "url": "https://krid.ai/",
-      "role": "Full Stack AI Developer Intern",
-      "period": "Internship",
-      "location": "India",
-      "summary": "agentic AI solutions and Retrieval-Augmented Generation (RAG) systems.",
-      "highlights": [
-        "Developing production-ready full-stack AI applications using modern web technologies and large language models (LLMs).",
-        "Building scalable backend APIs, responsive frontend interfaces, and AI-powered features for enterprise applications.",
-        "Designing and integrating agentic AI workflows, external APIs, databases, and cloud infrastructure to automate complex business processes."
-      ],
-      "stack": []
-    },
-    {
-      "company": "KRMU",
-      "url": "https://www.krmangalam.edu.in/",
-      "role": "AI & Software Development Intern",
-      "period": "Internship",
-      "location": "India",
-      "summary": "Developed 'askoliie', a production-ready AI-powered RAG chatbot supporting around 8,000 monthly users.",
-      "highlights": [
-        "Developed a custom RAG orchestration and retrieval system, iteratively replacing LangChain and LlamaIndex for improved performance.",
-        "Implemented a metadata-filtered Qdrant vector retrieval pipeline achieving sub-60 ms document chunk retrieval.",
-        "Engineered a 3-layer caching architecture (session, semantic, runtime) reducing repeated computation.",
-        "Optimized chat performance to 700–1000 ms total API response time and evaluated RAG quality using RAGAS."
-      ],
-      "stack": [
-        "Next.js 16",
-        "FastAPI",
-        "Qdrant",
-        "Redis",
-        "Python"
-      ]
-    },
-    {
-      "company": "Sundrop",
-      "url": "https://www.sundropbrands.com/",
-      "role": "MIS & Automation Engineer",
-      "period": "Previous",
-      "location": "India",
-      "summary": "Worked in MIS with the primary intention of automating business tasks and optimizing operational efficiency.",
-      "highlights": [
-        "Engineered MIS reporting automation using Python scripts and advanced Excel functions (VLOOKUP, Pivot Tables) for operational data, resulting in a 70%+ reduction in manual processing time.",
-        "Conducted data validation and analysis on operational datasets to identify supply and sale bottlenecks and improve data integrity for procurement-related decision-making",
-        "Managed and integrated e-commerce sales/inventory data from major marketplace APIs (Amazon, Flipkart, etc.), creating centralized datasets critical for forecasting and raw material procurement planning"
-      ],
-      "stack": [
-        "Python",
-        "FastAPI",
-        "Selenium",
-        "PostgreSQL",
-        "Automation"
-      ]
+      "live": "",
+      "featured": true
     }
   ],
   "books": [
@@ -404,7 +204,7 @@
       "author": "J Krishnamurti",
       "cover": "https://m.media-amazon.com/images/I/71tAHjMNWUL._SL1169_.jpg",
       "description": "A profound exploration of the nature of thought and the self.",
-      "category": "Phylosohy",
+      "category": "Philosophy",
       "amazonLink": "https://www.amazon.in/Freedom-Known-J-Krishnamurti-ebook/dp/B003NX6Y6A?ref_=ast_author_mpb",
       "keyPoints": [
         "Understanding the limitations of thought",
@@ -432,7 +232,7 @@
       "author": "J Krishnamurti",
       "cover": "https://upload.wikimedia.org/wikipedia/en/2/20/TheFirstAndLastFreedom.jpg",
       "description": "A comprehensive exploration of human nature, fear, desire, and the path to psychological freedom.",
-      "category": "Phylosohy",
+      "category": "Philosophy",
       "amazonLink": "https://www.amazon.in/s?k=the+first+and+last+freedom",
       "keyPoints": [
         "Understanding the trap of belief systems",

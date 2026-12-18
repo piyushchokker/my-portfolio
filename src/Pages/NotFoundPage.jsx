@@ -1,31 +1,14 @@
-import { useNavigate } from 'react-router-dom';
-import Header from '../Components/Header';
-import Footer from '../Components/Footer';
+import { Link } from "react-router-dom";
 
-function NotFoundPage() {
-  const navigate = useNavigate();
-
+export default function NotFoundPage() {
   return (
-    <div className="min-h-screen bg-white text-[#333333] flex flex-col justify-between">
-      <div>
-        <Header />
-        <main className="max-w-2xl mx-auto px-4 py-20 text-center">
-          <span className="text-4xl font-extrabold text-[#F15A23] block mb-2">404</span>
-          <h1 className="text-3xl font-bold text-[#333333] mb-4">Page Not Found</h1>
-          <p className="text-base text-[#666666] mb-8">
-            The page you are looking for does not exist or has been moved.
-          </p>
-          <button
-            onClick={() => navigate('/')}
-            className="btn-accent"
-          >
-            ← Return to Homepage
-          </button>
-        </main>
-      </div>
-      <Footer />
-    </div>
+    <section className="container-page py-20">
+      <p className="text-[40px] font-bold text-line">404</p>
+      <h1 className="text-[27px]">Page not found</h1>
+      <p className="mt-2 text-body">The page you’re looking for doesn’t exist or has moved.</p>
+      <Link to="/" className="btn-dark mt-6">
+        Back to home
+      </Link>
+    </section>
   );
 }
-
-export default NotFoundPage;

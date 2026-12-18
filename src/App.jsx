@@ -1,76 +1,29 @@
-import { lazy, Suspense, useEffect } from "react";
-import { createBrowserRouter, RouterProvider, Outlet, useLocation } from "react-router-dom";
-import Loading from "./Components/Loading";
+import { lazy } from "react";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
+import SiteLayout from "./Components/layout/SiteLayout";
 import HomePage from "./Pages/HomePage";
 
 const AboutPage = lazy(() => import("./Pages/AboutPage"));
-const Projects = lazy(() => import("./Components/Projects"));
-const ExperiencePage = lazy(() => import("./Pages/ExperiencePage"));
+const ProjectsPage = lazy(() => import("./Pages/ProjectsPage"));
 const BookshelfPage = lazy(() => import("./Pages/BookshelfPage"));
-const ContactPage = lazy(() => import("./Pages/ContactPage"));
 const NotFoundPage = lazy(() => import("./Pages/NotFoundPage"));
-
-const withSuspense = (element) => <Suspense fallback={<Loading />}>{element}</Suspense>;
-
-function RouteLayout() {
-  const location = useLocation();
-
-  useEffect(() => {
-    if (location.pathname === "/contact") {
-      document.body.setAttribute("data-page", "contact");
-    } else {
-      document.body.removeAttribute("data-page");
-      // Close any open Cal modal popup when navigating away
-      try {
-        const modals = document.querySelectorAll("cal-modal-box");
-        modals.forEach((m) => m.remove());
-      } catch {
-        // ignore
-      }
-    }
-  }, [location.pathname]);
-
-  return <Outlet />;
-}
 
 const router = createBrowserRouter([
   {
-    element: <RouteLayout />,
+    element: <SiteLayout />,
     children: [
-      {
-        path: "/",
-        element: <HomePage />
-      },
-      {
-        path: "/about",
-        element: withSuspense(<AboutPage />)
-      },
-      {
-        path: "/projects",
-        element: withSuspense(<Projects />)
-      },
-      {
-        path: "/experience",
-        element: withSuspense(<ExperiencePage />)
-      },
-      {
-        path: "/bookshelf",
-        element: withSuspense(<BookshelfPage />)
-      },
-      {
-        path: "/contact",
-        element: withSuspense(<ContactPage />)
-      },
-      {
-        path: '*',
-        element: withSuspense(<NotFoundPage />)
-      }
+      { path: "/", element: <HomePage /> },
+      { path: "/about", element: <AboutPage /> },
+      { path: "/projects", element: <ProjectsPage /> },
+      { path: "/bookshelf", element: <BookshelfPage /> },
+      // Old URLs: experience lives on the home page, contact details are in the header/footer.
+      { path: "/experience", element: <Navigate to={{ pathname: "/", hash: "#experience" }} replace /> },
+      { path: "/contact", element: <Navigate to="/" replace /> },
+      { path: "*", element: <NotFoundPage /> }
     ]
   }
 ]);
 
-function App() {
+export default function App() {
   return <RouterProvider router={router} />;
 }
-
-export default App;

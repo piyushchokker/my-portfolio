@@ -1,247 +1,84 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --primary-accent: #F15A23;
-  --primary-accent-hover: #FF5D2A;
-  --dark-text: #333333;
-  --body-text: #4a4a4a;
-  --muted-text: #777777;
-  --border-color: #e5e7eb;
-  --bg-white: #ffffff;
-  --bg-light: #fcfcfc;
-  --font-main: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-serif: 'Merriweather', Georgia, serif;
+/*
+ * Minimal theme: Open Sans, #333 on white, a single narrow column, one orange
+ * accent (#F15A23) used sparingly, whitespace instead of borders.
+ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-[15px] leading-[1.7] text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-bold leading-snug text-ink;
+  }
+
+  a {
+    @apply transition-colors duration-150;
+  }
+
+  ::selection {
+    @apply bg-accent text-white;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg-white);
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-6;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-[14px] font-semibold transition-colors duration-150;
+  }
+
+  .btn-accent {
+    @apply btn bg-accent text-white hover:bg-accent-dark;
+  }
+
+  .btn-dark {
+    @apply btn bg-ink text-white hover:bg-black;
+  }
+
+  .btn-outline {
+    @apply btn border border-line text-ink hover:border-ink;
+  }
+
+  /* Quiet text link: ink, orange on hover. */
+  .link {
+    @apply text-ink underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent;
+  }
+
+  .section-title {
+    @apply text-[13px] font-semibold uppercase tracking-[0.12em] text-muted;
+  }
+
+  .meta {
+    @apply text-[13px] text-muted;
+  }
+
+  .tech {
+    @apply text-[13px] text-muted;
+  }
+
+  .divider {
+    @apply border-t border-line;
+  }
 }
-
-body {
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-main);
-  font-size: 14.5px;
-  line-height: 1.7;
-  color: var(--dark-text);
-  background-color: var(--bg-white);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-main);
-  color: var(--dark-text);
-  margin-top: 0;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-a {
-  color: var(--dark-text);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-a:hover {
-  color: var(--primary-accent-hover);
-}
-
-/* Anand Ranganathan signature styles */
-.date_of_post {
-  background-color: #F15A23;
-  color: #ffffff;
-  width: 60px;
-  min-width: 60px;
-  height: 60px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-radius: 2px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-}
-
-.date_of_post .day_post {
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.date_of_post .month_post {
-  font-size: 10px;
-  text-transform: uppercase;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  margin-top: 2px;
-}
-
-/* Post Snapshot Callout */
-.snapshot-card {
-  background-color: #fafbfc;
-  border: 1px solid #e1e4e8;
-  border-left: 4px solid #F15A23;
-  padding: 14px 18px;
-  margin: 14px 0 18px 0;
-  border-radius: 0 4px 4px 0;
-}
-
-.snapshot-header h5 {
-  color: #F15A23;
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
-}
-
-.snapshot-text ul {
-  margin: 0;
-  padding-left: 18px;
-  color: #4a4a4a;
-  font-size: 13.5px;
-  line-height: 1.6;
-}
-
-.snapshot-text li {
-  margin-bottom: 4px;
-}
-
-/* Button styles */
-.btn-primary-dark {
-  background-color: #333333 !important;
-  color: #ffffff !important;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 7px 16px;
-  border-radius: 2px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-  border: none;
-  cursor: pointer;
-}
-
-.btn-primary-dark:hover {
-  background-color: #F15A23 !important;
-  color: #ffffff !important;
-  transform: translateY(-1px);
-}
-
-.btn-accent {
-  background-color: #F15A23 !important;
-  color: #ffffff !important;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 7px 16px;
-  border-radius: 2px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-  border: none;
-  cursor: pointer;
-}
-
-.btn-accent:hover {
-  background-color: #FF5D2A !important;
-  color: #ffffff !important;
-}
-
-/* Navigation Menu */
-.nav-menu-item {
-  color: #333333;
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 8px 14px;
-  transition: all 0.15s ease;
-  display: inline-block;
-}
-
-.nav-menu-item:hover {
-  background-color: #F15A23;
-  color: #ffffff !important;
-}
-
-.nav-menu-item.active {
-  background-color: #F15A23;
-  color: #ffffff !important;
-}
-
-/* Social icons */
-.social-circle-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background-color: #333333;
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  transition: all 0.2s ease;
-}
-
-.social-circle-btn:hover {
-  background-color: #F15A23;
-  color: #ffffff;
-  transform: translateY(-1px);
-}
-
-/* Meta links */
-.entry-meta {
-  color: #888888;
-  font-size: 12px;
-  border-top: 1px dashed #e5e7eb;
-  padding-top: 10px;
-  margin-top: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-}
-
-.entry-meta a {
-  color: #666666;
-}
-
-.entry-meta a:hover {
-  color: #F15A23;
-}
-
-/* Ensure Cal.com floating elements only ever appear on the Contact page */
-body:not([data-page="contact"]) cal-floating-button,
-body:not([data-page="contact"]) .cal-floating-button,
-body:not([data-page="contact"]) [id*="cal-floating"],
-body:not([data-page="contact"]) cal-modal-box {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transform: scale(0) !important;
-}
-
-body[data-page="contact"] cal-floating-button,
-body[data-page="contact"] .cal-floating-button,
-body[data-page="contact"] [id*="cal-floating"] {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-  transform: none !important;
-}
-
-

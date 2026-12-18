@@ -3,22 +3,38 @@ import { useEffect } from "react";
 
 export default function CalFloatingButton() {
   useEffect(() => {
+    let isMounted = true;
+
     (async function () {
-      const cal = await getCalApi();
-      cal("floatingButton", {
-        calLink: "piyushchokker/interview",
-        buttonText: "Book a Call",
-        buttonColor: "#10b981", 
-        buttonTextColor: "#000000",
-        buttonPosition: "bottom-right"
-      });
-      cal("ui", { 
-        styles: { branding: { brandColor: "#10b981" } },
-        hideEventTypeDetails: false,
-        layout: "month_view"
-      });
+      try {
+        const cal = await getCalApi();
+        if (!isMounted) return;
+        cal("floatingButton", {
+          calLink: "piyushchokker/interview",
+          buttonText: "Book a Call",
+          buttonColor: "#F15A23",
+          buttonTextColor: "#ffffff",
+          buttonPosition: "bottom-right",
+          attributes: {
+            id: "cal-floating-button"
+          }
+        });
+        cal("ui", {
+          styles: { branding: { brandColor: "#F15A23" } },
+          hideEventTypeDetails: false,
+          layout: "month_view"
+        });
+      } catch (err) {
+        console.warn("Cal floating button init warning:", err);
+      }
     })();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return null;
 }
+
+

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "book-freedom-from-the-known",
+    "title": "Freedom from the Known",
+    "author": "Jiddu Krishnamurti",
+    "cover": "https://covers.openlibrary.org/b/id/10715430-L.jpg"
+  },
+  {
+    "id": "book-sapiens",
+    "title": "Sapiens",
+    "author": "Yuval Noah Harari",
+    "cover": "https://covers.openlibrary.org/b/id/8634250-L.jpg"
+  },
+  {
+    "id": "book-white-nights",
+    "title": "White Nights",
+    "author": "Fyodor Dostoevsky",
+    "cover": "https://covers.openlibrary.org/b/id/14598226-L.jpg"
+  },
+  {
+    "id": "book-crime-and-punishment",
+    "title": "Crime and Punishment",
+    "author": "Fyodor Dostoevsky",
+    "cover": "https://covers.openlibrary.org/b/id/15183762-L.jpg"
+  },
+  {
+    "id": "book-the-art-of-living",
+    "title": "The Art of Living",
+    "author": "Osho",
+    "cover": "https://books.google.com/books/content?id=1hTXAAAAMAAJ&printsec=frontcover&img=1&zoom=1"
+  },
+  {
+    "id": "book-the-first-and-last-freedom",
+    "title": "The First and Last Freedom",
+    "author": "Jiddu Krishnamurti",
+    "cover": "https://covers.openlibrary.org/b/id/32263-L.jpg"
+  },
+  {
+    "id": "book-ashtavakra-gita",
+    "title": "Ashtavakra Gita",
+    "author": "Ashtavakra",
+    "cover": "https://m.media-amazon.com/images/I/91tC6RjdZsL._UF1000,1000_QL80_.jpg"
+  }
+]

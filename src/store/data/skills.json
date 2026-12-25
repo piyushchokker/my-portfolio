@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Agentic AI",
+    "tools": ["Python", "LangChain", "LangGraph", "TypeScript"],
+    "also": ["Multi-agent workflows", "Tool calling", "Orchestration", "RAG", "Retrieval", "Memory management", "Human handoff", "Prompt engineering", "LLM evaluation", "Langfuse observability"]
+  },
+  {
+    "title": "ML and Inference",
+    "tools": ["Python"],
+    "also": ["PyTorch", "Transformers", "Neural machine translation", "Fine-tuning", "QLoRA", "LoRA", "vLLM", "Triton Inference Server", "Inference engineering", "4/8/16-bit quantization", "BF16"]
+  },
+  {
+    "title": "Retrieval and Distributed Computing",
+    "tools": ["Python", "PostgreSQL", "Redis"],
+    "also": ["Qdrant metadata filtering", "ColBERT", "Ray", "Multi-GPU training", "Distributed computing", "RAGAS"]
+  },
+  {
+    "title": "Cloud and Deployment",
+    "tools": ["FastAPI", "Next.js", "Redis", "PostgreSQL", "Docker"],
+    "also": ["Google Cloud Platform", "Cloud Scheduler", "Cloud Tasks", "AWS SageMaker", "S3", "Supabase"]
+  },
+  {
+    "title": "Programming",
+    "tools": ["Python", "TypeScript"],
+    "also": ["C++", "Bash"]
+  }
+]

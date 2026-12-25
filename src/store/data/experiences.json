@@ -1,0 +1,26 @@
+﻿[
+    {
+        "company":  "Krid.ai",
+        "url":  "https://krid.ai/",
+        "role":  "Full Stack AI Developer Intern",
+        "period":  "",
+        "location":  "",
+        "summary":  "Build production multi-agent sales workflows across WhatsApp, voice, email, SMS, social, and CRM channels, using tool calling, retrieval, memory, API orchestration, and human handoffs. Deploy scheduled and queued workloads with Google Cloud Scheduler and Cloud Tasks; trace prompts, tool calls, latency, and token usage in Langfuse."
+    },
+    {
+        "company":  "KRMU-AskOllie",
+        "url":  "",
+        "role":  "AI Intern",
+        "period":  "",
+        "location":  "",
+        "summary":  "Built a production RAG chatbot (Next.js, FastAPI, Qdrant, Redis, Supabase Auth, SSE) for ~8,000 monthly users, with JWT auth and access-controlled retrieval. Cut end-to-end latency ~90% to 700-1,000 ms, achieved sub-60 ms filtered Qdrant search, and replaced much of the LangChain/LangGraph/LlamaIndex orchestration with custom components; RAGAS: 0.92 faithfulness, 0.89 answer relevancy."
+    },
+    {
+        "company":  "Sundrop Brands",
+        "url":  "",
+        "role":  "MIS - Automation Engineer",
+        "period":  "",
+        "location":  "",
+        "summary":  "Automated MIS pipelines with Python and Excel, cutting manual processing time by 70%+. Integrated Amazon, Flipkart, and other marketplace sales and inventory APIs into centralized datasets for analysis, forecasting, and procurement planning."
+    }
+]

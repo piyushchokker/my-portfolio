@@ -1,0 +1,58 @@
+[
+  {
+    "title": "AI Calling Agent",
+    "group": "AI Calling Agent",
+    "platform": "Web app",
+    "kind": "AI phone calls for businesses",
+    "description": "An AI system that makes phone calls to sales leads, talks with them, and works out whether each person is ready to buy — then updates a live dashboard so a human can follow up. Each company runs its own campaigns separately.",
+    "image": "/Image/ai-calling-agent.png",
+    "coverFit": "contain",
+    "coverBg": "#121212",
+    "github": "https://github.com/piyushchokker/AI-Calling-Agent",
+    "live": "",
+    "diagram": "/Image/ai-calling-agent.png"
+  },
+  {
+    "title": "Mistral 7B Fine-Tuning — Training",
+    "group": "Mistral 7B Fine-Tuning on Amazon SageMaker",
+    "platform": "Training",
+    "kind": "Fine-tuning a language model",
+    "description": "Trained a smaller, faster version of the Mistral 7B language model by updating only a small part of it, so it fits on modest hardware — then measured how well it worked.",
+    "github": "https://github.com/piyushchokker/qlora",
+    "live": ""
+  },
+  {
+    "title": "Mistral 7B Fine-Tuning — Evaluation",
+    "group": "Mistral 7B Fine-Tuning on Amazon SageMaker",
+    "platform": "Evaluation",
+    "description": "Ran the training and testing on Amazon SageMaker's cloud computers, using far less memory than training the whole model at once.",
+    "github": "https://github.com/piyushchokker/qlora",
+    "live": ""
+  },
+  {
+    "title": "unstructuredio-rs",
+    "group": "unstructuredio-rs",
+    "platform": "Rust library + CLI",
+    "kind": "Document processing",
+    "description": "Rewrote a popular document-processing library in Rust. It turns PDFs, office documents and emails into structured text that other programs can understand — no Python needed. Still a work in progress.",
+    "github": "https://github.com/piyushchokker/unstructuredio-rs",
+    "live": ""
+  },
+  {
+    "title": "PhantomPointer — Hand Tracking",
+    "group": "PhantomPointer",
+    "platform": "Hand tracking",
+    "kind": "Hand gesture control",
+    "description": "Tracks your hand movements in front of a camera and moves the mouse cursor to match — an invisible mouse, with no physical device needed.",
+    "github": "https://github.com/piyushchokker/Phantom-Pointer",
+    "live": ""
+  },
+  {
+    "title": "PhantomPointer — Cursor Control",
+    "group": "PhantomPointer",
+    "platform": "Cursor control",
+    "description": "Uses simple hand gestures to move the cursor and click, so you can control the computer without a physical mouse.",
+    "github": "https://github.com/piyushchokker/Phantom-Pointer",
+    "live": ""
+  }
+]

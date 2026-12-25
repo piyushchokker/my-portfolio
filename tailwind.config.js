@@ -1,15 +1,15 @@
+import defaultTheme from "tailwindcss/defaultTheme";
+
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
-        colors: {
-          footerColor: '#101927',
-        },
+      fontFamily: {
+        sans: ["Geist", ...defaultTheme.fontFamily.sans],
+        hand: ["Caveat", "cursive"],
       },
+    },
   },
   plugins: [],
-}
+};

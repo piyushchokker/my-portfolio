@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Kashmiri-to-English Neural Machine Translation",
+    "role": "AI research",
+    "kind": "Transformer machine translation",
+    "description": "Trained a Kashmiri-to-English Transformer on 113,046 parallel sentence pairs using Ray across three NVIDIA DGX Spark systems. Held-out test results: BLEU-1 62.92, BLEU-4 32.91, chrF 57.57, chrF++ 55.87, GLEU 32.54, TER 52.87.",
+    "stages": [
+      {
+        "title": "Training data",
+        "copy": "Used 113,046 parallel Kashmiri and English sentence pairs, with byte-pair encoding for subword tokenization."
+      },
+      {
+        "title": "Transformer model",
+        "copy": "Trained a neural machine translation model in PyTorch and distributed training work across three NVIDIA DGX Spark systems with Ray."
+      },
+      {
+        "title": "Evaluation",
+        "copy": "Measured held-out performance with BLEU-1 62.92, BLEU-4 32.91, chrF 57.57, chrF++ 55.87, GLEU 32.54, and TER 52.87."
+      },
+      {
+        "title": "Distributed computing",
+        "copy": "Used Ray to coordinate distributed computation across three NVIDIA DGX Spark systems."
+      }
+    ],
+    "tech": [
+      "PyTorch",
+      "Transformer",
+      "Byte-Pair Encoding",
+      "Ray",
+      "NVIDIA DGX Spark"
+    ],
+    "image": "/Image/KashmiriTranslator.png",
+    "coverFit": "contain",
+    "coverBg": "#121212",
+    "live": "https://huggingface.co/spaces/piyushchokker/kas_eng_translator",
+    "diagram": "/Image/KashmiriTranslator.png"
+  },
+  {
+    "name": "AskOllie/kchat",
+    "role": "AI Engineering Project",
+    "kind": "Production registrar intelligent chatbot",
+    "description": "Built a production RAG chatbot for AskOllie/kchat serving ~8,000 monthly users, with JWT auth and access-controlled retrieval. Cut end-to-end latency ~90% to 700-1,000 ms, achieved sub-60 ms filtered Qdrant search, and scored RAGAS 0.92 faithfulness and 0.89 answer relevancy.",
+    "stages": [
+      {
+        "title": "Access-controlled retrieval",
+        "copy": "Filtered Qdrant search with JWT auth via Supabase, so users only retrieve documents they are allowed to access, in sub-60 ms."
+      },
+      {
+        "title": "RAG pipeline",
+        "copy": "Built the chatbot with Next.js, FastAPI, Redis, and SSE streaming, replacing much of the LangChain/LangGraph/LlamaIndex orchestration with custom components."
+      },
+      {
+        "title": "Performance",
+        "copy": "Cut end-to-end latency ~90% to 700-1,000 ms for ~8,000 monthly users."
+      },
+      {
+        "title": "Evaluation",
+        "copy": "Measured answer quality with RAGAS: 0.92 faithfulness and 0.89 answer relevancy."
+      }
+    ],
+    "tech": [
+      "Next.js",
+      "FastAPI",
+      "Qdrant",
+      "Redis",
+      "Supabase Auth",
+      "SSE",
+      "RAGAS"
+    ],
+    "image": "/Image/KChat.png",
+    "coverFit": "contain",
+    "coverBg": "#212122",
+    "github": "",
+    "live": "https://kchat.piyushchokker.in/",
+    "diagram": "/Image/KChat.png"
+  }
+]

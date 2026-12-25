@@ -27,4 +27,10 @@ dist-ssr
 # Agent directories
 .agents/
 
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.lock.info
 .vercel
+.env*

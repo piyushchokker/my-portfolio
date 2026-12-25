@@ -9,9 +9,4 @@ export default defineConfig({
       '@': '/src',
     },
   },
-  build: {
-    commonjsOptions: {
-      include: [/node_modules/],
-    },
-  },
 })

@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (window.localStorage.getItem("portfolio-theme") !== "light") document.documentElement.classList.add("dark");
+      } catch (e) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
     <meta name="description" content="Piyush Chokker is an AI developer building agentic systems, retrieval applications, and machine learning projects." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Piyush Chokker" />

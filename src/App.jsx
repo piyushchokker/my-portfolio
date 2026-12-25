@@ -35,7 +35,7 @@ function ArrowIcon() {
 }
 
 function ThemeToggle() {
-  const [isDarkMode, setIsDarkMode] = useState(() => window.localStorage.getItem("portfolio-theme") === "dark");
+  const [isDarkMode, setIsDarkMode] = useState(() => window.localStorage.getItem("portfolio-theme") !== "light");
   const ref = useRef(null);
 
   useEffect(() => {

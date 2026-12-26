@@ -352,7 +352,7 @@ function Products() {
   const [activeItem, setActiveItem] = useState(null);
 
   return (
-    <Section id="products">
+    <Section id="products" title="NMT & Software">
       <div className={cardGrid}>
         {products.map((product) => (
           <article data-reveal className="min-w-0" key={product.name}>
@@ -424,7 +424,7 @@ function ProductShowcase() {
   const [activeItem, setActiveItem] = useState(null);
 
   return (
-    <Section id="products">
+    <Section id="products" title="NMT & Software">
       <p data-reveal className={`-mt-2 mb-8 ${styles.body}`}>AI engineering work spanning machine translation and production RAG.</p>
       <div className={showcaseList}>
         {products.map((product) => (

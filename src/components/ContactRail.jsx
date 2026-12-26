@@ -1,7 +1,8 @@
+import { useEffect } from "react";
 import { LiquidMetal } from "@paper-design/shaders-react";
 
 const email = "piyushchokker@gmail.com";
-const bookingUrl = "mailto:piyushchokker@gmail.com";
+const bookingUrl = "https://cal.com/piyushchokker";
 
 const contacts = [
   { label: "piyushchokker@gmail.com", href: `mailto:${email}`, icon: "email" },
@@ -33,15 +34,27 @@ function CalendarIcon() {
   );
 }
 
+// Loads Cal.com's embed script once; it turns any [data-cal-link] element into a booking popup.
 function ScheduleButton() {
+  useEffect(() => {
+    if (document.getElementById("cal-js")) return;
+    const script = document.createElement("script");
+    script.id = "cal-js";
+    script.async = true;
+    script.src = "https://app.cal.com/embed/embed.js";
+    document.head.appendChild(script);
+  }, []);
+
   return (
     <a
       className="schedule-cta fixed bottom-6 right-6 z-30 isolate inline-flex overflow-hidden rounded-full p-[1.5px] text-zinc-900 no-underline transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-offset-4 max-[640px]:right-4 max-[640px]:bottom-4"
       href={bookingUrl}
+      data-cal-link="piyushchokker"
+      data-cal-config='{"layout":"month_view"}'
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Email Piyush"
-      title="Email Piyush"
+      aria-label="Schedule a meeting with Piyush"
+      title="Schedule a meeting"
     >
       <LiquidMetal
         className="absolute inset-0 -z-10 h-full w-full rounded-full"
@@ -60,7 +73,7 @@ function ScheduleButton() {
       />
       <span className="schedule-cta-surface relative flex h-11 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium tracking-[-.01em]">
         <CalendarIcon />
-        <span>Contact</span>
+        <span>Schedule</span>
       </span>
     </a>
   );

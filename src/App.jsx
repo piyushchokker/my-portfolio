@@ -147,12 +147,12 @@ function BackLink({ href, children }) {
   return <a data-reveal className="inline-block self-start text-base text-zinc-600 no-underline transition-colors hover:text-zinc-900" href={href}>← {children}</a>;
 }
 
-// `action` is an optional link shown at the right end of the heading row.
+// `action` is an optional link shown at the right end of the heading row. Omit `title` for a heading-less section.
 function Section({ id, title, action, children }) {
-  const heading = <h2 data-reveal id={`${id}-heading`} className={action ? styles.sectionTitle.replace("mb-5", "m-0") : styles.sectionTitle}>{title}</h2>;
+  const heading = title ? <h2 data-reveal id={`${id}-heading`} className={action ? styles.sectionTitle.replace("mb-5", "m-0") : styles.sectionTitle}>{title}</h2> : null;
 
   return (
-    <section id={id} className="scroll-mt-8" aria-labelledby={`${id}-heading`}>
+    <section id={id} className="scroll-mt-8" aria-labelledby={title ? `${id}-heading` : undefined}>
       {action ? (
         <div className="mb-5 flex items-baseline justify-between gap-4">
           {heading}
@@ -352,7 +352,7 @@ function Products() {
   const [activeItem, setActiveItem] = useState(null);
 
   return (
-    <Section id="products" title="Products">
+    <Section id="products">
       <div className={cardGrid}>
         {products.map((product) => (
           <article data-reveal className="min-w-0" key={product.name}>
@@ -424,7 +424,7 @@ function ProductShowcase() {
   const [activeItem, setActiveItem] = useState(null);
 
   return (
-    <Section id="products" title="Products">
+    <Section id="products">
       <p data-reveal className={`-mt-2 mb-8 ${styles.body}`}>AI engineering work spanning machine translation and production RAG.</p>
       <div className={showcaseList}>
         {products.map((product) => (

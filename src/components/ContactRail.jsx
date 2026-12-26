@@ -8,6 +8,7 @@ const contacts = [
   { label: "WhatsApp", href: "https://wa.me/918826430310", icon: "phone" },
   { label: "GitHub", href: "https://github.com/PiyushChokker", icon: "github" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/piyushchokker/", icon: "linkedin" },
+  { label: "Resume", href: "/Piyushcv.pdf", icon: "resume" },
 ];
 
 function ContactIcon({ name }) {
@@ -99,8 +100,9 @@ export default function ContactRail({ showHint = false }) {
               key={contact.label}
               aria-label={contact.label}
               title={contact.label}
-              target={contact.href.startsWith("http") || contact.href.endsWith(".pdf") ? "_blank" : undefined}
-              rel={contact.href.startsWith("http") || contact.href.endsWith(".pdf") ? "noopener noreferrer" : undefined}
+              download={contact.href.endsWith(".pdf") ? "Piyushcv.pdf" : undefined}
+              target={contact.href.startsWith("http") ? "_blank" : undefined}
+              rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
             >
               <ContactIcon name={contact.icon} />
             </a>

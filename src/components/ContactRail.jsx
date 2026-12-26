@@ -100,9 +100,8 @@ export default function ContactRail({ showHint = false }) {
               key={contact.label}
               aria-label={contact.label}
               title={contact.label}
-              download={contact.href.endsWith(".pdf") ? "Piyushcv.pdf" : undefined}
-              target={contact.href.startsWith("http") ? "_blank" : undefined}
-              rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              target={contact.href.startsWith("http") || contact.href.endsWith(".pdf") ? "_blank" : undefined}
+              rel={contact.href.startsWith("http") || contact.href.endsWith(".pdf") ? "noopener noreferrer" : undefined}
             >
               <ContactIcon name={contact.icon} />
             </a>

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { LiquidMetal } from "@paper-design/shaders-react";
 
 const email = "piyushchokker@gmail.com";
-const bookingUrl = "https://cal.com/piyushchokker";
+const bookingUrl = "https://cal.com/piyushchokker/30min?overlayCalendar=true";
 
 const contacts = [
   { label: "piyushchokker@gmail.com", href: `mailto:${email}`, icon: "email" },
@@ -49,7 +49,7 @@ function ScheduleButton() {
     <a
       className="schedule-cta fixed bottom-6 right-6 z-30 isolate inline-flex overflow-hidden rounded-full p-[1.5px] text-zinc-900 no-underline transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-offset-4 max-[640px]:right-4 max-[640px]:bottom-4"
       href={bookingUrl}
-      data-cal-link="piyushchokker"
+      data-cal-link="piyushchokker/30min"
       data-cal-config='{"layout":"month_view"}'
       target="_blank"
       rel="noopener noreferrer"
